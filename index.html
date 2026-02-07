@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Bhawana 🌹</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Courier+Prime&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 22px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
+      color: #b3002d;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      font-family: 'Courier Prime', monospace;
+      font-size: 14px;
+      color: #7a1a1a;
+      margin-bottom: 15px;
+    }
+
+    /* ROSE */
+    .rose {
+      width: 120px;
+      height: 160px;
+      margin: 20px auto;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .petal {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      background: #c4002f;
+      border-radius: 50% 50% 50% 50%;
+      top: 40px;
+      left: 30px;
+      transform-origin: bottom center;
+      transition: transform 1.2s ease;
+    }
+
+    .petal.left {
+      transform: rotate(0deg);
+    }
+
+    .petal.right {
+      transform: rotate(0deg);
+    }
+
+    .rose.open .petal.left {
+      transform: rotate(-40deg);
+    }
+
+    .rose.open .petal.right {
+      transform: rotate(40deg);
+    }
+
+    .stem {
+      position: absolute;
+      width: 6px;
+      height: 70px;
+      background: green;
+      top: 100px;
+      left: 57px;
+      border-radius: 3px;
+    }
+
+    /* TYPEWRITER TEXT */
+    .lyrics {
+      font-family: 'Courier Prime', monospace;
+      font-size: 16px;
+      color: #4d0000;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      display: none;
+      border-right: 2px solid #4d0000;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% { border-color: transparent; }
+      50% { border-color: #4d0000; }
+      100% { border-color: transparent; }
+    }
+
+    iframe {
+      width: 0;
+      height: 0;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Bhawana 🌹</h1>
+    <div class="hint">Tap the rose</div>
+
+    <!-- ROSE -->
+    <div class="rose" id="rose" onclick="openRose()">
+      <div class="petal left"></div>
+      <div class="petal right"></div>
+      <div class="stem"></div>
+    </div>
+
+    <!-- TYPEWRITER LYRICS -->
+    <div class="lyrics" id="lyrics"></div>
+
+    <!-- audio holder -->
+    <div id="audioHolder"></div>
+  </div>
+
+<script>
+  const text = 
+`Naam tera dil pe likhan n fire,
+photo teri batuve mai laan n fire,
+bnna n mummy mere balkan ki tu roti,
+tere haathan ki yo khan n fire`;
+
+  let index = 0;
+  let started = false;
+
+  function typeWriter() {
+    if (index < text.length) {
+      document.get
