@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Bhawana 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffd1dc, #ee9ca7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.card {
+  background: white;
+  width: 360px;
+  padding: 28px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #b3002d;
+  margin-bottom: 6px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #7a1a1a;
+  margin-bottom: 16px;
+}
+
+/* HEARTBEAT */
+.heartbeat {
+  animation: beat 1.6s infinite;
+}
+@keyframes beat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.05); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* SVG ROSE */
+svg {
+  width: 200px;
+  cursor: pointer;
+}
+
+.petal {
+  transform-origin: center bottom;
+  transition: transform 1.4s ease;
+}
+
+.open .petal.left {
+  transform: rotate(-38deg);
+}
+.open .petal.right {
+  transform: rotate(38deg);
+}
+
+/* LYRICS */
+.lyrics {
+  margin-top: 20px;
+  min-height: 90px;
+  font-size: 17px;
+  color: #4d0000;
+  text-shadow: 0 0 8px rgba(255,0,70,0.45);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.lyrics.show {
+  opacity: 1;
+}
+
+/* hide audio */
+iframe {
+  width: 0;
+  height: 0;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Bhawana 🌹</h1>
+  <div class="hint">Tap the rose</div>
+
+  <!-- REALISTIC SVG ROSE -->
+  <svg id="rose" viewBox="0 0 200 260" onclick="openRose()">
+    <!-- stem -->
+    <rect x="96" y="120" width="8" height="100" rx="4" fill="#2e7d32"/>
+
+    <!-- petals -->
+    <ellipse class="petal left" cx="90" cy="100" rx="38" ry="55" fill="#c4002f"/>
+    <ellipse class="petal right" cx="110" cy="100" rx="38" ry="55" fill="#d10038"/>
+    <ellipse cx="100" cy="95" rx="28" ry="40" fill="#b3002d"/>
+  </svg>
+
+  <!-- LYRICS -->
+  <div class="lyrics" id="lyrics"></div>
+
+  <div id="audioHolder"></div>
+</div>
+
+<script>
+let started = false;
+
+const lyricLines = [
+  "Naam Tera dill p likhan n fire🫶🏻…",
+  "Photo teri batuve mai laan n fire💗…",
+  "Bnja n mummy mere balkan ki tu✨…",
+  "Roti tere haathan ki yo khan n fire🌸…"
+];
+
+// timing in milliseconds (synced to feel right from 0:25)
+const timings = [0, 4200, 8200, 12200];
+
+function openRose() {
+  if (started) return;
+  started = true;
+
+  const rose = document.getElementById("rose");
+  const lyrics = document.getElementById("lyrics");
+  const audioHolder = document.getElementById("audioHolder");
+
+  rose.classList.add("open", "heartbeat");
+
+  audioHolder.innerHTML = `
+    <iframe
+      src="https://www.youtube.com/embed/fEaF31ojyjQ?start=25&autoplay=1"
+      allow="autoplay">
+    </iframe>
+  `;
+
+  lyrics.classList.add("show");
+
+  lyricLines.forEach((line, index) => {
+    setTimeout(() => {
+      lyrics.textContent = line;
+    }, timings[index]);
+  });
+}
+</script>
+
+</body>
+</html>
